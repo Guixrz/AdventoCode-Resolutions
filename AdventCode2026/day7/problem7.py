@@ -68,7 +68,7 @@ print(f"localização: {x},{y}")
 
 
 def equacao(*termos):
-    """Monta {nome: coeficiente}, somando nomes repetidos."""
+    """monta {nome: coeficiente}, somando nomes repetidos"""
     coefs = {}
     for nome, k in termos:
         coefs[nome] = coefs.get(nome, 0) + k
@@ -85,7 +85,7 @@ def montar_equacoes(instrucoes, eixo):          # eixo 0 = x, eixo 1 = y
             dx, dy, origem = dados
             equacoes.append((equacao((alvo, 1), (origem, -1)),
                             Fraction((dx, dy)[eixo])))
-        else:                                    # between: 2*alvo - a - b = 0
+        else:# between: 2*alvo - a - b = 0
             a, b = dados
             equacoes.append(
                 (equacao((alvo, 2), (a, -1), (b, -1)), Fraction(0)))
@@ -93,9 +93,9 @@ def montar_equacoes(instrucoes, eixo):          # eixo 0 = x, eixo 1 = y
 
 
 def resolver(equacoes, procurado):
-    isoladas = {}                                # variável → equação em que foi isolada
+    isoladas = {} # variável: equação em que foi isolada
     for coefs, const in equacoes:
-        # 1) substitui as variáveis que já foram isoladas
+        # substitui as variáveis que já foram isoladas
         while True:
             v = next((n for n in coefs if n in isoladas), None)
             if v is None:
@@ -108,17 +108,17 @@ def resolver(equacoes, procurado):
                     del coefs[n]
             const -= c * p_const
 
-        if not coefs:                            # equação redundante (0 = 0)
+        if not coefs:  # equação redundante (0 = 0)
             assert const == 0, "instruções contraditórias"
             continue
 
-        # 2) isola uma variável (deixando o procurado por último)
+        # isola uma variável (deixando o procurado por último)
         v = min(coefs, key=lambda n: (n == procurado, n))
         c = coefs[v]
         coefs = {n: k / c for n, k in coefs.items()}
         const = const / c
 
-        # 3) substitui v nas equações antigas
+        # substitui v nas equações antigas
         for pv, (pc, pk) in list(isoladas.items()):
             if v in pc:
                 f = pc[v]
